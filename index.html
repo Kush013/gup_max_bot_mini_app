@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акция "В новый год — без долгов" | Водоканал</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 0 0 25px 25px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 20px rgba(26, 35, 126, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "❄️";
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            right: 20px;
+            top: 10px;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        .header .date {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        /* Основной контент */
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(26, 35, 126, 0.1);
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section h3 {
+            color: #1a237e;
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8eaf6;
+            display: flex;
+            align-items: center;
+        }
+        .section h3::before {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        .conditions h3::before {
+            content: "📋";
+        }
+        .important h3::before {
+            content: "⚠️";
+        }
+        .benefits h3::before {
+            content: "🎁";
+        }
+        .steps h3::before {
+            content: "📱";
+        }
+        .section p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #424242;
+            margin-bottom: 12px;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f5f7ff;
+            border-radius: 12px;
+            border-left: 4px solid #1a237e;
+        }
+        .step-number {
+            background: #1a237e;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .step-content h4 {
+            color: #1a237e;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        .step-content p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 0;
+        }
+        /* Особенности */
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+            border-radius: 12px;
+        }
+        .feature-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* Таймер */
+        .timer-section {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(26, 35, 126, 0.2);
+        }
+        .timer-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .time-unit {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 15px;
+            min-width: 70px;
+        }
+        .time-value {
+            font-size: 32px;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .time-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        .timer-note {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        /* Кнопки */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .action-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 20px;
+            border-radius: 15px;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .action-button .icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+        .primary-button {
+            background: linear-gradient(135deg, #00c853 0%, #64dd17 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 200, 83, 0.3);
+        }
+        .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 200, 83, 0.4);
+        }
+        .secondary-button {
+            background: white;
+            color: #1a237e;
+            border: 2px solid #1a237e;
+        }
+        .secondary-button:hover {
+            background: #f5f7ff;
+            transform: translateY(-2px);
+        }
+        /* Важная информация */
+        .warning-box {
+            background: #fff8e1;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #ff9800;
+        }
+        .warning-box h4 {
+            color: #ef6c00;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .warning-box h4::before {
+            content: "⚠️";
+            margin-right: 10px;
+        }
+        /* Подвал */
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 30px;
+        }
+        .organization {
+            color: #1a237e;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+            .header h1 {
+                font-size: 20px;
+            }
+            .timer {
+                gap: 10px;
+            }
+            .time-unit {
+                min-width: 60px;
+                padding: 12px;
+            }
+            .time-value {
+                font-size: 28px;
+            }
+            .action-button {
+                padding: 16px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с новогодней тематикой -->
+        <header class="header">
+            <h1>❄️ Оплатите долг — простим пени</h1>
+            <div class="subtitle">Новогодняя акция от Водоканала</div>
+            <div class="date">До 31 декабря 2025 года</div>
+        </header>
+
+        <!-- Таймер до окончания акции -->
+        <div class="timer-section">
+            <div class="timer-title">До окончания акции осталось:</div>
+            <div class="timer" id="timer">
+                <div class="time-unit">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">дней</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">часов</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">минут</div>
+                </div>
+            </div>
+            <div class="timer-note">Успейте принять участие!</div>
+        </div>
+
+        <!-- Основная информация об акции -->
+        <div class="content-card">
+            <div class="section benefits">
+                <h3>🎁 Ваша выгода</h3>
+                <p><strong>ГУП «РПВВ»</strong> запускает новогоднюю акцию «В новый год — без долгов». Это отличная возможность сэкономить на коммунальных платежах и избавиться от накопившихся долгов в преддверии праздников.</p>
+
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <div>
+                        <strong>100% пени списываются</strong> при выполнении условий акции
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⏱️</div>
+                    <div>
+                        <strong>Ограниченное время:</strong> с 10 по 31 декабря 2025 года
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <div>
+                        <strong>Только через мобильное приложение</strong> «Вода Онлайн»
+                    </div>
+                </div>
+            </div>
+
+            <div class="section steps">
+                <h3>📱 Как участвовать</h3>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Установите приложение</h4>
+                        <p>Скачайте и установите мобильное приложение «Вода Онлайн» на свой смартфон</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Погасите долги</h4>
+                        <p>В период с 10 по 31 декабря оплатите в приложении одним платежом весь долг за водо-, теплоснабжение и водоотведение</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Оплатите текущую квитанцию</h4>
+                        <p>В том же платеже оплатите текущую квитанцию за услуги</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Получите списание пени</h4>
+                        <p>После выполнения всех условий Водоканал автоматически спишет 100% начисленных пени</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section conditions">
+                <h3>📋 Условия акции</h3>
+                <p>• Акция действует с <strong>10 по 31 декабря 2025 года</strong></p>
+                <p>• Оплата должна быть произведена <strong>одним платежом</strong></p>
+                <p>• Оплатить необходимо через мобильное приложение <strong>«Вода Онлайн»</strong></p>
+                <p>• В платеж должна входить <strong>полная сумма долга</strong> и <strong>текущая квитанция</strong></p>
+            </div>
+
+            <div class="section important">
+                <h3>⚠️ Важная информация</h3>
+                <p>• Акция распространяется на всех физических лиц</p>
+                <p>• Акция не действует, если задолженность уже взыскивается в судебном порядке</p>
+                <p>• Списанные пени отражаются в личном кабинете в течение 5 рабочих дней</p>
+            </div>
+
+            <!-- Блок с предупреждением -->
+            <div class="warning-box">
+                <h4>Обратите внимание</h4>
+                <p>Для участия в акции необходимо установить именно мобильное приложение «Вода Онлайн». Оплата через другие сервисы или в отделениях банков не дает права на списание пени.</p>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="actions">
+                <a href="https://apps.apple.com/ru/app/%D0%B2%D0%BE%D0%B4%D0%B0-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD/id6478399816"
+                   class="action-button primary-button"
+                   target="_blank"
+                   id="appStoreButton">
+                    <span class="icon">📲</span>
+                    <span>Скачать приложение «Вода Онлайн»</span>
+                </a>
+
+                <a href="https://www.gosuslugi.ru/10077/1"
+                   class="action-button secondary-button"
+                   target="_blank"
+                   id="gosuslugiButton">
+                    <span class="icon">💧</span>
+                    <span>Проверить задолженность на Госуслугах</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Подвал -->
+        <footer class="footer">
+            <div class="organization">ГУП «РПВВ» — Республиканское предприятие водопроводно-водоотводящих вод</div>
+            <p>Официальная новогодняя акция 2025-2026</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #888;">
+                Акция действует на территории обслуживания предприятия.<br>
+                Подробности уточняйте по телефону контакт-центра.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Подключение библиотеки MAX -->
+    <script src="https://st.max.ru/js/max-web-app.js"></script>
+
+    <script>
+        // ====== 1. ИНИЦИАЛИЗАЦИЯ ИНТЕРФЕЙСА MAX ======
+        WebApp.ready();
+
+        // Настройка кнопки "Назад"
+        WebApp.BackButton.show();
+        WebApp.BackButton.onClick(() => {
+            WebApp.close();
+        });
+
+        // Включаем подтверждение при закрытии приложения
+        WebApp.enableClosingConfirmation();
+
+        // Устанавливаем цветовую тему
+        WebApp.setHeaderColor('#1a237e');
+        WebApp.setBackgroundColor('#e3f2fd');
+
+        // ====== 2. ТАЙМЕР ДО ОКОНЧАНИЯ АКЦИИ ======
+        function updateTimer() {
+            const endDate = new Date('December 31, 2025 23:59:59');
+            const now = new Date();
+            const diff = endDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        }
+
+        // ====== 3. ОБРАБОТЧИКИ СОБЫТИЙ ======
+        document.addEventListener('DOMContentLoaded', () => {
+            // Запускаем таймер
+            updateTimer();
+            setInterval(updateTimer, 60000); // Обновляем каждую минуту
+
+            // Добавляем виброотклик при нажатии на кнопки
+            const buttons = document.querySelectorAll('.action-button');
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (window.WebApp && WebApp.HapticFeedback) {
+                        WebApp.HapticFeedback.impactOccurred('light', false);
+                    }
+
+                    // Отправляем событие в аналитику MAX (если настроено)
+                    try {
+                        WebApp.logEvent('button_click', {
+                            button_id: button.id,
+                            button_text: button.textContent.trim()
+                        });
+                    } catch (e) {
+                        console.log('Аналитика MAX:', button.id);
+                    }
+                });
+            });
+
+            // Определяем платформу и меняем ссылку на приложение
+            const appStoreButton = document.getElementById('appStoreButton');
+            if (WebApp.platform === 'ios' || /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+                appStoreButton.href = 'https://apps.apple.com/ru/app/%D0%B2%D0%BE%D0%B4%D0%B0-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD/id6478399816';
+                appStoreButton.querySelector('span:not(.icon)').textContent = 'Скачать для iOS';
+            } else {
+                appStoreButton.href = 'https://play.google.com/store/apps/details?id=ru.rpvv.vodaonline';
+                appStoreButton.querySelector('span:not(.icon)').textContent = 'Скачать для Android';
+            }
+
+            console.log('Приложение акции Водоканала загружено. Платформа:', WebApp.platform);
+        });
+
+        // ====== 4. ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ ======
+        // Функция для проверки даты участия в акции
+        function checkEligibilityDate() {
+            const now = new Date();
+            const startDate = new Date('December 10, 2025 00:00:00');
+            const endDate = new Date('December 31, 2025 23:59:59');
+
+            if (now < startDate) {
+                return 'Акция начнется 10 декабря 2025 года';
+            } else if (now > endDate) {
+                return 'Акция завершена';
+            } else {
+                return 'Сейчас можно участвовать в акции';
+            }
+        }
+
+        // Логирование открытия приложения
+        WebApp.logEvent('app_opened', {
+            platform: WebApp.platform,
+            date: new Date().toISOString()
+        });
+
+    </script>
+</body>
+</html>
