@@ -197,6 +197,12 @@
             opacity: 0.8;
             margin-top: 10px;
         }
+        .timer-ended {
+            background: linear-gradient(135deg, #ff5722 0%, #f44336 100%);
+        }
+        .timer-not-started {
+            background: linear-gradient(135deg, #264cdc 0%, #1c72d5 100%);
+        }
         /* Кнопки */
         .actions {
             display: flex;
@@ -223,7 +229,7 @@
             font-size: 20px;
         }
         .primary-button {
-            background: linear-gradient(135deg, #00c853 0%, #64dd17 100%);
+            background: linear-gradient(135deg, #518eff 0%, #3547ff 100%);
             color: white;
             box-shadow: 0 4px 15px rgba(0, 200, 83, 0.3);
         }
@@ -302,40 +308,44 @@
         <!-- Шапка с новогодней тематикой -->
         <header class="header">
             <h1>❄️ Оплатите долг — простим пени</h1>
-            <div class="subtitle">Новогодняя акция от Водоканала</div>
+            <div class="subtitle">Новогодняя акция от ГУП "Водоканал"</div>
             <div class="date">До 31 декабря 2025 года</div>
         </header>
 
         <!-- Таймер до окончания акции -->
-        <div class="timer-section">
-            <div class="timer-title">До окончания акции осталось:</div>
+        <div class="timer-section" id="timerSection">
+            <div class="timer-title" id="timerTitle">До окончания акции осталось:</div>
             <div class="timer" id="timer">
                 <div class="time-unit">
-                    <div class="time-value" id="days">00</div>
+                    <div class="time-value" id="days">--</div>
                     <div class="time-label">дней</div>
                 </div>
                 <div class="time-unit">
-                    <div class="time-value" id="hours">00</div>
+                    <div class="time-value" id="hours">--</div>
                     <div class="time-label">часов</div>
                 </div>
                 <div class="time-unit">
-                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-value" id="minutes">--</div>
                     <div class="time-label">минут</div>
                 </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">--</div>
+                    <div class="time-label">секунд</div>
+                </div>
             </div>
-            <div class="timer-note">Успейте принять участие!</div>
+            <div class="timer-note" id="timerNote">Успейте принять участие!</div>
         </div>
 
         <!-- Основная информация об акции -->
         <div class="content-card">
             <div class="section benefits">
-                <h3>🎁 Ваша выгода</h3>
+                <h3>Ваша выгода</h3>
                 <p><strong>ГУП «РПВВ»</strong> запускает новогоднюю акцию «В новый год — без долгов». Это отличная возможность сэкономить на коммунальных платежах и избавиться от накопившихся долгов в преддверии праздников.</p>
 
                 <div class="feature">
                     <div class="feature-icon">💰</div>
                     <div>
-                        <strong>100% пени списываются</strong> при выполнении условий акции
+                        <strong>Списывается вся задолженность за пени</strong> при выполнении условий акции
                     </div>
                 </div>
 
@@ -355,13 +365,13 @@
             </div>
 
             <div class="section steps">
-                <h3>📱 Как участвовать</h3>
+                <h3>Как участвовать?</h3>
 
                 <div class="step">
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <h4>Установите приложение</h4>
-                        <p>Скачайте и установите мобильное приложение «Вода Онлайн» на свой смартфон</p>
+                        <p>Установите мобильное приложение «Вода Онлайн» на свой смартфон</p>
                     </div>
                 </div>
 
@@ -369,76 +379,68 @@
                     <div class="step-number">2</div>
                     <div class="step-content">
                         <h4>Погасите долги</h4>
-                        <p>В период с 10 по 31 декабря оплатите в приложении одним платежом весь долг за водо-, теплоснабжение и водоотведение</p>
+                        <p>До 31 декабря погасите одним платежом весь долг и текущие начисления за водо-, теплоснабжение и водоотведение в нашем мобильном приложении</p>
                     </div>
                 </div>
 
                 <div class="step">
                     <div class="step-number">3</div>
                     <div class="step-content">
-                        <h4>Оплатите текущую квитанцию</h4>
-                        <p>В том же платеже оплатите текущую квитанцию за услуги</p>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-content">
                         <h4>Получите списание пени</h4>
-                        <p>После выполнения всех условий Водоканал автоматически спишет 100% начисленных пени</p>
+                        <p>При выполнении всех условий Водоканал автоматически спишет начисленное пени</p>
                     </div>
                 </div>
             </div>
 
             <div class="section conditions">
-                <h3>📋 Условия акции</h3>
+                <h3>Условия акции</h3>
                 <p>• Акция действует с <strong>10 по 31 декабря 2025 года</strong></p>
                 <p>• Оплата должна быть произведена <strong>одним платежом</strong></p>
                 <p>• Оплатить необходимо через мобильное приложение <strong>«Вода Онлайн»</strong></p>
-                <p>• В платеж должна входить <strong>полная сумма долга</strong> и <strong>текущая квитанция</strong></p>
+                <p>• В платеж должна входить <strong>полная сумма долга</strong></p>
             </div>
 
             <div class="section important">
-                <h3>⚠️ Важная информация</h3>
+                <h3>Важная информация</h3>
                 <p>• Акция распространяется на всех физических лиц</p>
                 <p>• Акция не действует, если задолженность уже взыскивается в судебном порядке</p>
-                <p>• Списанные пени отражаются в личном кабинете в течение 5 рабочих дней</p>
             </div>
 
-            <!-- Блок с предупреждением -->
-            <div class="warning-box">
-                <h4>Обратите внимание</h4>
-                <p>Для участия в акции необходимо установить именно мобильное приложение «Вода Онлайн». Оплата через другие сервисы или в отделениях банков не дает права на списание пени.</p>
+            <div class="section steps">
+                <h3>Скачать приложение "Вода Онлайн"</h3>
             </div>
 
-            <!-- Кнопки действий -->
+            <!-- Исправленный блок кнопок - один контейнер для всех кнопок -->
             <div class="actions">
-                <a href="https://apps.apple.com/ru/app/%D0%B2%D0%BE%D0%B4%D0%B0-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD/id6478399816"
+                <a href="https://apps.apple.com/us/app/%D0%B2%D0%BE%D0%B4%D0%B0-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%B3%D1%83%D0%BF-%D1%80%D0%BF%D0%B2%D0%B2/id6472616619"
                    class="action-button primary-button"
                    target="_blank"
                    id="appStoreButton">
-                    <span class="icon">📲</span>
-                    <span>Скачать приложение «Вода Онлайн»</span>
+                    <span class="icon">📱</span>
+                    <span>iPhone (App Store)</span>
                 </a>
 
-                <a href="https://www.gosuslugi.ru/10077/1"
-                   class="action-button secondary-button"
+                <a href="https://play.google.com/store/apps/details?id=ru.soft.waterapp"
+                   class="action-button primary-button"
                    target="_blank"
-                   id="gosuslugiButton">
-                    <span class="icon">💧</span>
-                    <span>Проверить задолженность на Госуслугах</span>
+                   id="androidStoreButton">
+                    <span class="icon">📲</span>
+                    <span>Android (Google Play)</span>
+                </a>
+
+                <a href="https://apps.rustore.ru/app/ru.soft.waterapp"
+                   class="action-button primary-button"
+                   target="_blank"
+                   id="androidRuStoreButton">
+                    <span class="icon">📲</span>
+                    <span>Android (RuStore)</span>
                 </a>
             </div>
         </div>
 
         <!-- Подвал -->
         <footer class="footer">
-            <div class="organization">ГУП «РПВВ» — Республиканское предприятие водопроводно-водоотводящих вод</div>
-            <p>Официальная новогодняя акция 2025-2026</p>
-            <p style="margin-top: 10px; font-size: 12px; color: #888;">
-                Акция действует на территории обслуживания предприятия.<br>
-                Подробности уточняйте по телефону контакт-центра.
-            </p>
+            <div class="organization">ГУП «Республиканское Предприятие Водоснабжения и Водоотведения»</div>
         </footer>
     </div>
 
@@ -458,93 +460,128 @@
         // Включаем подтверждение при закрытии приложения
         WebApp.enableClosingConfirmation();
 
-        // Устанавливаем цветовую тему
-        WebApp.setHeaderColor('#1a237e');
-        WebApp.setBackgroundColor('#e3f2fd');
-
-        // ====== 2. ТАЙМЕР ДО ОКОНЧАНИЯ АКЦИИ ======
+        // ====== 2. ИСПРАВЛЕННЫЙ ТАЙМЕР ОБРАТНОГО ОТСЧЕТА ======
         function updateTimer() {
-            const endDate = new Date('December 31, 2025 23:59:59');
-            const now = new Date();
-            const diff = endDate - now;
+            // Получаем элементы DOM
+            const daysElement = document.getElementById('days');
+            const hoursElement = document.getElementById('hours');
+            const minutesElement = document.getElementById('minutes');
+            const secondsElement = document.getElementById('seconds');
+            const timerSection = document.getElementById('timerSection');
+            const timerTitle = document.getElementById('timerTitle');
+            const timerNote = document.getElementById('timerNote');
 
-            if (diff <= 0) {
-                document.getElementById('days').textContent = '00';
-                document.getElementById('hours').textContent = '00';
-                document.getElementById('minutes').textContent = '00';
+            // Проверяем, что элементы найдены
+            if (!daysElement || !hoursElement || !minutesElement || !secondsElement) {
+                console.error('Элементы таймера не найдены!');
                 return;
             }
 
+            // Даты начала и окончания акции
+            const startDate = new Date('2025-12-10T00:00:00');
+            const endDate = new Date('2025-12-31T23:59:59');
+            const now = new Date();
+
+            let targetDate, message, status;
+
+            // Определяем, какой период сейчас
+            if (now < startDate) {
+                // Акция еще не началась
+                targetDate = startDate;
+                message = "До начала акции осталось:";
+                status = "not-started";
+                timerNote.textContent = "Акция начнется 10 декабря 2025 года";
+            } else if (now >= startDate && now <= endDate) {
+                // Акция идет
+                targetDate = endDate;
+                message = "До окончания акции осталось:";
+                status = "active";
+                timerNote.textContent = "Успейте принять участие!";
+            } else {
+                // Акция завершена
+                daysElement.textContent = '00';
+                hoursElement.textContent = '00';
+                minutesElement.textContent = '00';
+                secondsElement.textContent = '00';
+
+                timerTitle.textContent = "Акция завершена";
+                timerNote.textContent = "Следующая акция будет объявлена позже";
+                timerSection.classList.add('timer-ended');
+                return;
+            }
+
+            // Рассчитываем разницу времени
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                // Акция завершилась в этой секунде
+                daysElement.textContent = '00';
+                hoursElement.textContent = '00';
+                minutesElement.textContent = '00';
+                secondsElement.textContent = '00';
+                timerTitle.textContent = "Акция завершена";
+                timerNote.textContent = "Следующая акция будет объявлена позже";
+                timerSection.classList.add('timer-ended');
+                return;
+            }
+
+            // Рассчитываем дни, часы, минуты, секунды
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-            document.getElementById('days').textContent = days.toString().padStart(2, '0');
-            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
-            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            // Обновляем отображение
+            timerTitle.textContent = message;
+            daysElement.textContent = days.toString().padStart(2, '0');
+            hoursElement.textContent = hours.toString().padStart(2, '0');
+            minutesElement.textContent = minutes.toString().padStart(2, '0');
+            secondsElement.textContent = seconds.toString().padStart(2, '0');
+
+            // Меняем стиль в зависимости от статуса
+            timerSection.classList.remove('timer-ended', 'timer-not-started');
+            if (status === "not-started") {
+                timerSection.classList.add('timer-not-started');
+            }
         }
 
         // ====== 3. ОБРАБОТЧИКИ СОБЫТИЙ ======
         document.addEventListener('DOMContentLoaded', () => {
-            // Запускаем таймер
+            console.log('DOM загружен, запускаем таймер...');
+
+            // Запускаем таймер сразу
             updateTimer();
-            setInterval(updateTimer, 60000); // Обновляем каждую минуту
+
+            // И каждую секунду обновляем
+            const timerInterval = setInterval(updateTimer, 1000);
 
             // Добавляем виброотклик при нажатии на кнопки
             const buttons = document.querySelectorAll('.action-button');
             buttons.forEach(button => {
-                button.addEventListener('click', () => {
+                button.addEventListener('click', (e) => {
                     if (window.WebApp && WebApp.HapticFeedback) {
                         WebApp.HapticFeedback.impactOccurred('light', false);
-                    }
-
-                    // Отправляем событие в аналитику MAX (если настроено)
-                    try {
-                        WebApp.logEvent('button_click', {
-                            button_id: button.id,
-                            button_text: button.textContent.trim()
-                        });
-                    } catch (e) {
-                        console.log('Аналитика MAX:', button.id);
                     }
                 });
             });
 
-            // Определяем платформу и меняем ссылку на приложение
-            const appStoreButton = document.getElementById('appStoreButton');
-            if (WebApp.platform === 'ios' || /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-                appStoreButton.href = 'https://apps.apple.com/ru/app/%D0%B2%D0%BE%D0%B4%D0%B0-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD/id6478399816';
-                appStoreButton.querySelector('span:not(.icon)').textContent = 'Скачать для iOS';
-            } else {
-                appStoreButton.href = 'https://play.google.com/store/apps/details?id=ru.rpvv.vodaonline';
-                appStoreButton.querySelector('span:not(.icon)').textContent = 'Скачать для Android';
-            }
-
-            console.log('Приложение акции Водоканала загружено. Платформа:', WebApp.platform);
+            console.log('Приложение акции Водоканала загружено');
         });
 
-        // ====== 4. ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ ======
-        // Функция для проверки даты участия в акции
-        function checkEligibilityDate() {
-            const now = new Date();
-            const startDate = new Date('December 10, 2025 00:00:00');
-            const endDate = new Date('December 31, 2025 23:59:59');
+        // ====== 4. ТЕСТОВАЯ ФУНКЦИЯ ДЛЯ ПРОВЕРКИ ======
+        // Эта функция поможет проверить, что таймер работает
+        function testTimer() {
+            console.log('Тест таймера запущен');
+            console.log('Текущее время:', new Date());
+            console.log('Начало акции:', new Date('2025-12-10T00:00:00'));
+            console.log('Конец акции:', new Date('2025-12-31T23:59:59'));
 
-            if (now < startDate) {
-                return 'Акция начнется 10 декабря 2025 года';
-            } else if (now > endDate) {
-                return 'Акция завершена';
-            } else {
-                return 'Сейчас можно участвовать в акции';
-            }
+            // Принудительно вызываем обновление таймера
+            updateTimer();
         }
 
-        // Логирование открытия приложения
-        WebApp.logEvent('app_opened', {
-            platform: WebApp.platform,
-            date: new Date().toISOString()
-        });
-
+        // Запускаем тест через 1 секунду после загрузки
+        setTimeout(testTimer, 1000);
     </script>
 </body>
 </html>
